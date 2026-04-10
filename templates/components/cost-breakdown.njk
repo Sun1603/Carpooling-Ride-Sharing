@@ -1,0 +1,13 @@
+{# Cost Breakdown Component #}
+{# Variables: cost, ride, seats #}
+<div class="booking-card">
+  <h3>💰 Cost Breakdown</h3>
+  <div class="cost-row"><span class="label">Base fare</span><span class="value">{{ cost.basePrice | currency }}</span></div>
+  <div class="cost-row"><span class="label">Toll split (÷{{ cost.splitCount }})</span><span class="value">{{ cost.tollPerPerson | currency }}</span></div>
+  <div class="cost-row"><span class="label">Platform fee</span><span class="value">{{ cost.platformFee | currency }}</span></div>
+  <div class="cost-row total"><span class="label">Total per seat</span><span class="value">{{ cost.totalPerSeat | currency }}</span></div>
+  {% if seats > 1 %}
+    <div class="cost-row"><span class="label">× {{ seats }} seats</span><span class="value">{{ (cost.totalPerSeat * seats) | currency }}</span></div>
+  {% endif %}
+  <div class="cost-row savings"><span class="label">You save vs solo trip</span><span class="value">↓ {{ cost.savings | currency }} ({{ cost.savingsPercent }}%)</span></div>
+</div>

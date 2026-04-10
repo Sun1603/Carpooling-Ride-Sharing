@@ -1,0 +1,15 @@
+{
+  "name": "rideshare-carpooling",
+  "version": "1.0.0",
+  "description": "RideShare — India's most trusted carpooling platform. Share rides, split costs, reduce emissions.",
+  "main": "index.html",
+  "scripts": {
+    "dev": "live-server --port=3000 --no-browser",
+    "start": "live-server --port=3000"
+  },
+  "keywords": ["carpooling", "rideshare", "india"],
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

@@ -1,0 +1,11 @@
+{# Publish Page #}
+{# Variables: loggedIn, cities, today #}
+{% if not loggedIn %}
+  <div class="page container" style="text-align:center;padding:100px 0;">
+    <h2>Please log in to publish a ride</h2>
+    <p style="color:var(--text-secondary);margin:16px 0;">You need to be logged in to offer rides.</p>
+    <button class="btn btn-primary" onclick="App.showAuthModal()">Log In / Sign Up</button>
+  </div>
+{% else %}
+  <div class="page"><div class="container">{% include "components/publish-form.njk" %}</div></div>
+{% endif %}

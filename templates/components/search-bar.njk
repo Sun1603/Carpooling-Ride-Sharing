@@ -1,0 +1,24 @@
+{# Search Bar Component #}
+{# Variables: from, to, date, today #}
+<div class="search-box" id="search-box">
+  <div class="search-field">
+    <label for="search-from">FROM</label>
+    <input type="text" id="search-from" placeholder="Leaving from..." value="{{ from }}" autocomplete="off">
+    <div class="autocomplete-list" id="autocomplete-from"></div>
+  </div>
+  <div class="search-divider"></div>
+  <div class="search-field">
+    <label for="search-to">TO</label>
+    <input type="text" id="search-to" placeholder="Going to..." value="{{ to }}" autocomplete="off">
+    <div class="autocomplete-list" id="autocomplete-to"></div>
+  </div>
+  <div class="search-divider"></div>
+  <div class="search-field">
+    <label for="search-date">DATE</label>
+    <input type="date" id="search-date" value="{{ date }}" min="{{ today }}">
+  </div>
+  <button class="search-btn" onclick="App.handleSearch()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    Search
+  </button>
+</div>

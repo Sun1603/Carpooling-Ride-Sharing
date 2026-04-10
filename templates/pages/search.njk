@@ -1,0 +1,38 @@
+{# Search Results Page #}
+{# Variables: from, to, date, today, rides (array of {ride, driver}), rideCount, filters #}
+<div class="page">
+  <div class="container">
+    <div style="margin-bottom:28px;">
+      {% include "components/search-bar.njk" %}
+    </div>
+    <div class="results-layout">
+      {% include "components/filter-panel.njk" %}
+      <div>
+        <div class="results-header">
+          <div class="results-count"><strong>{{ rideCount }}</strong> ride{{ "s" if rideCount != 1 else "" }} found {{ routeLabel | safe }}</div>
+          <select class="sort-select" onchange="App.sortResults(this.value)">
+            <option value="">Sort by</option>
+            <option value="price-low">Price: Low → High</option>
+            <option value="price-high">Price: High → Low</option>
+            <option value="departure">Earliest Departure</option>
+            <option value="rating">Highest Rating</option>
+          </select>
+        </div>
+        <div class="rides-grid" style="grid-template-columns:1fr;">
+          {% if rides.length > 0 %}
+            {% for item in rides %}
+              {% set ride = item.ride %}
+              {% set driver = item.driver %}
+              {% include "components/ride-card.njk" %}
+            {% endfor %}
+          {% else %}
+            <div style="text-align:center;padding:60px;color:var(--text-muted);">
+              <h3>No rides found</h3>
+              <p>Try different cities or dates</p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

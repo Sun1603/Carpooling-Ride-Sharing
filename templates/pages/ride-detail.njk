@@ -1,0 +1,116 @@
+{# Ride Detail Page #}
+{# Variables: ride, driver, reviews, bookings, passengers, cost, seats #}
+<div class="page">
+  <div class="container">
+    <div style="margin-bottom:20px;">
+      <button class="btn btn-secondary" onclick="history.back()">← Back to results</button>
+    </div>
+    <div class="ride-detail-layout">
+      <div class="detail-main">
+        {# Route Card #}
+        <div class="detail-card">
+          <h3>📍 Route</h3>
+          <div class="detail-route-visual">
+            <div class="detail-route-stop">
+              <div class="stop-marker">A</div>
+              <div class="stop-info">
+                <h4>{{ ride.from }}</h4>
+                <p>{{ ride.departureTime | formatTime }} · {{ ride.date | formatDate }}</p>
+              </div>
+            </div>
+            {% for stop in ride.stops %}
+              <div class="detail-route-stop">
+                <div class="stop-marker" style="border-color:var(--text-muted);background:rgba(148,163,184,0.1);color:var(--text-muted);">{{ loop.index }}</div>
+                <div class="stop-info"><h4>{{ stop }}</h4><p>Stop</p></div>
+              </div>
+            {% endfor %}
+            <div class="detail-route-stop">
+              <div class="stop-marker end">B</div>
+              <div class="stop-info">
+                <h4>{{ ride.to }}</h4>
+                <p>{{ ride.arrivalTime | formatTime }} · {{ ride.duration }} journey</p>
+              </div>
+            </div>
+          </div>
+          <div class="ride-meta" style="margin-top:16px;">
+            <span class="ride-tag">📏 {{ ride.distance }} km</span>
+            <span class="ride-tag">⏱ {{ ride.duration }}</span>
+            <span class="ride-tag seats">🪑 {{ ride.availableSeats }}/{{ ride.totalSeats }} seats available</span>
+          </div>
+        </div>
+
+        {# Driver Card #}
+        <div class="detail-card">
+          <h3>👤 Driver</h3>
+          <div class="driver-profile-card">
+            <div class="driver-large-avatar">{{ driver.name | initials }}</div>
+            <div class="driver-info-detail">
+              <h4>{{ driver.name }}</h4>
+              <div class="verified">{{ "✓ Verified" if driver.verified else "○ Not verified" }}</div>
+              <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+                <span class="stars" style="color:var(--warning);">{{ driver.rating | stars | safe }}</span>
+                <span style="font-size:0.9rem;font-weight:600;">{{ driver.rating }}</span>
+                <span style="font-size:0.82rem;color:var(--text-muted);">({{ driver.totalReviews }} reviews)</span>
+              </div>
+            </div>
+          </div>
+          <div class="driver-stats">
+            <div class="driver-stat"><div class="value">{{ driver.totalRides }}</div><div class="label">Rides</div></div>
+            <div class="driver-stat"><div class="value">{{ driver.totalReviews }}</div><div class="label">Reviews</div></div>
+            <div class="driver-stat"><div class="value">{{ driver.memberSince | memberYears }}y</div><div class="label">Member</div></div>
+          </div>
+        </div>
+
+        {# Preferences Card #}
+        <div class="detail-card">
+          <h3>⚙ Preferences</h3>
+          <div class="preferences-list">
+            <span class="pref-tag {{ 'no' if ride.preferences.smoking else 'yes' }}">{{ "🚬 Smoking OK" if ride.preferences.smoking else "🚭 No smoking" }}</span>
+            <span class="pref-tag {{ 'yes' if ride.preferences.music else 'no' }}">{{ "🎵 Music" if ride.preferences.music else "🔇 No music" }}</span>
+            <span class="pref-tag {{ 'yes' if ride.preferences.pets else 'no' }}">{{ "🐾 Pets OK" if ride.preferences.pets else "🚫 No pets" }}</span>
+            <span class="pref-tag">🎒 {{ ride.preferences.luggage }}</span>
+          </div>
+        </div>
+
+        {# Passengers Card #}
+        {% if passengers.length > 0 %}
+          <div class="detail-card">
+            <h3>👥 Passengers ({{ totalBooked }} booked)</h3>
+            {% for p in passengers %}
+              <div style="display:flex;align-items:center;gap:10px;padding:8px 0;">
+                <div class="ride-driver-avatar" style="width:32px;height:32px;font-size:0.75rem;">{{ p.name | initials }}</div>
+                <span style="font-size:0.9rem;">{{ p.name }}</span>
+                <span class="booking-status confirmed">{{ p.seats }} seat{{ "s" if p.seats > 1 else "" }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {# Reviews Card #}
+        {% if reviews.length > 0 %}
+          <div class="detail-card">
+            <h3>⭐ Reviews</h3>
+            <div class="reviews-list">
+              {% for rv in reviews %}
+                <div class="review-item">
+                  <div class="review-header">
+                    <div class="review-author">
+                      <div class="review-author-avatar">{{ rv.reviewerName | initials }}</div>
+                      <div>
+                        <strong>{{ rv.reviewerName }}</strong>
+                        <div style="font-size:0.78rem;color:var(--text-muted);">{{ rv.tripFrom }} → {{ rv.tripTo }}</div>
+                      </div>
+                    </div>
+                    <span class="stars" style="color:var(--warning);">{{ rv.rating | stars | safe }}</span>
+                  </div>
+                  <p class="review-text">{{ rv.text }}</p>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+      {% include "components/booking-sidebar.njk" %}
+    </div>
+  </div>
+</div>

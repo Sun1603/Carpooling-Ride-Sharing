@@ -1,0 +1,18 @@
+{# Booking Sidebar Component #}
+{# Variables: ride, cost, seats #}
+<div class="booking-sidebar">
+  {% include "components/cost-breakdown.njk" %}
+  <div class="booking-card">
+    <h3>🎫 Book Your Seat</h3>
+    <label style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:8px;display:block;">Number of seats</label>
+    <div class="seats-selector">
+      <button onclick="App.updateSeats(-1)">−</button>
+      <span class="count" id="seat-count">1</span>
+      <button onclick="App.updateSeats(1)">+</button>
+      <span style="font-size:0.82rem;color:var(--text-muted);">({{ ride.availableSeats }} available)</span>
+    </div>
+    <button class="btn btn-primary btn-lg" onclick="App.bookRide('{{ ride.id }}')" id="book-btn">
+      Book Now — {{ ride.pricePerSeat | currency }}
+    </button>
+  </div>
+</div>

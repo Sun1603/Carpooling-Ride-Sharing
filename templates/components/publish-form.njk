@@ -1,0 +1,146 @@
+{# Publish Form Component #}
+{# Variables: cities, today #}
+<div class="publish-form-container">
+  <div class="section-header">
+    <div class="section-label">Offer a Ride</div>
+    <h1 class="section-title">Publish Your Trip</h1>
+    <p class="section-desc">Share your journey and split costs with fellow travelers</p>
+  </div>
+  <div class="step-indicator">
+    <div class="step-dot active" id="sdot-1">1</div><div class="step-line" id="sline-1"></div>
+    <div class="step-dot" id="sdot-2">2</div><div class="step-line" id="sline-2"></div>
+    <div class="step-dot" id="sdot-3">3</div><div class="step-line" id="sline-3"></div>
+    <div class="step-dot" id="sdot-4">4</div>
+  </div>
+  <div class="detail-card">
+    {# Step 1: Route Details #}
+    <div class="form-step active" id="step-1">
+      <h3>📍 Route Details</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>From <span class="required">*</span></label>
+          <select class="form-input" id="pub-from">
+            <option value="">Select city</option>
+            {% for city in cities %}
+              <option value="{{ city }}">{{ city }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>To <span class="required">*</span></label>
+          <select class="form-input" id="pub-to">
+            <option value="">Select city</option>
+            {% for city in cities %}
+              <option value="{{ city }}">{{ city }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date <span class="required">*</span></label>
+          <input type="date" class="form-input" id="pub-date" min="{{ today }}">
+        </div>
+        <div class="form-group">
+          <label>Departure Time <span class="required">*</span></label>
+          <input type="time" class="form-input" id="pub-time">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Stops (comma separated)</label>
+        <input type="text" class="form-input" id="pub-stops" placeholder="e.g. Lonavala, Pune">
+      </div>
+      <div class="form-actions"><div></div><button class="btn btn-primary" onclick="App.nextStep(1)">Next →</button></div>
+    </div>
+
+    {# Step 2: Vehicle Details #}
+    <div class="form-step" id="step-2">
+      <h3>🚗 Vehicle Details</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Vehicle <span class="required">*</span></label>
+          <input type="text" class="form-input" id="pub-vehicle" placeholder="e.g. Maruti Swift Dzire">
+        </div>
+        <div class="form-group">
+          <label>Available Seats <span class="required">*</span></label>
+          <select class="form-input" id="pub-seats">
+            <option value="1">1 seat</option><option value="2">2 seats</option>
+            <option value="3" selected>3 seats</option><option value="4">4 seats</option>
+            <option value="5">5 seats</option><option value="6">6 seats</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-secondary" onclick="App.prevStep(2)">← Back</button>
+        <button class="btn btn-primary" onclick="App.nextStep(2)">Next →</button>
+      </div>
+    </div>
+
+    {# Step 3: Pricing #}
+    <div class="form-step" id="step-3">
+      <h3>💰 Pricing</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Price per Seat (₹) <span class="required">*</span></label>
+          <input type="number" class="form-input" id="pub-price" placeholder="e.g. 450" min="50" max="5000">
+        </div>
+        <div class="form-group">
+          <label>Toll Cost (₹)</label>
+          <input type="number" class="form-input" id="pub-toll" placeholder="e.g. 180" min="0">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Estimated Fuel Cost (₹)</label>
+          <input type="number" class="form-input" id="pub-fuel" placeholder="e.g. 800" min="0">
+        </div>
+        <div class="form-group">
+          <label>Distance (km)</label>
+          <input type="number" class="form-input" id="pub-distance" placeholder="e.g. 280" min="0">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-secondary" onclick="App.prevStep(3)">← Back</button>
+        <button class="btn btn-primary" onclick="App.nextStep(3)">Next →</button>
+      </div>
+    </div>
+
+    {# Step 4: Preferences #}
+    <div class="form-step" id="step-4">
+      <h3>⚙ Preferences</h3>
+      <div class="form-group">
+        <label>Smoking</label>
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="pref-nosmoking" onclick="App.togglePref('smoking',false)">🚭 No smoking</button>
+          <button class="toggle-btn" id="pref-smoking" onclick="App.togglePref('smoking',true)">🚬 Allowed</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Music</label>
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="pref-music" onclick="App.togglePref('music',true)">🎵 Yes</button>
+          <button class="toggle-btn" id="pref-nomusic" onclick="App.togglePref('music',false)">🔇 No</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Pets</label>
+        <div class="toggle-group">
+          <button class="toggle-btn" id="pref-pets" onclick="App.togglePref('pets',true)">🐾 Allowed</button>
+          <button class="toggle-btn active" id="pref-nopets" onclick="App.togglePref('pets',false)">🚫 No pets</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Luggage</label>
+        <select class="form-input" id="pub-luggage">
+          <option value="1 bag max">1 bag max</option>
+          <option value="2 bags max" selected>2 bags max</option>
+          <option value="3 bags max">3 bags max</option>
+        </select>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-secondary" onclick="App.prevStep(4)">← Back</button>
+        <button class="btn btn-primary" onclick="App.publishRide()">🚀 Publish Ride</button>
+      </div>
+    </div>
+  </div>
+</div>

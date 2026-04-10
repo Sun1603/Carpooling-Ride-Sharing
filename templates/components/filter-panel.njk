@@ -1,0 +1,27 @@
+{# Filter Panel Component #}
+{# Variables: filters #}
+<div class="filter-panel">
+  <h3>⚙ Filters</h3>
+  <div class="filter-group">
+    <label>Max Price</label>
+    <input type="range" id="filter-price" min="100" max="1500" value="{{ filters.maxPrice or 1500 }}" oninput="App.updateFilter('maxPrice', this.value)">
+    <div class="filter-value" id="filter-price-val">{{ (filters.maxPrice or 1500) | currency }}</div>
+  </div>
+  <div class="filter-group">
+    <label>Departure Time</label>
+    <div class="filter-chips">
+      <button class="filter-chip {{ 'active' if filters.timeSlot == 'morning' }}" onclick="App.updateFilter('timeSlot','morning')">🌅 Morning</button>
+      <button class="filter-chip {{ 'active' if filters.timeSlot == 'afternoon' }}" onclick="App.updateFilter('timeSlot','afternoon')">☀ Afternoon</button>
+      <button class="filter-chip {{ 'active' if filters.timeSlot == 'evening' }}" onclick="App.updateFilter('timeSlot','evening')">🌇 Evening</button>
+      <button class="filter-chip {{ 'active' if filters.timeSlot == 'night' }}" onclick="App.updateFilter('timeSlot','night')">🌙 Night</button>
+    </div>
+  </div>
+  <div class="filter-group">
+    <label>Preferences</label>
+    <div class="filter-chips">
+      <button class="filter-chip" onclick="App.togglePrefFilter('music')">🎵 Music</button>
+      <button class="filter-chip" onclick="App.togglePrefFilter('pets')">🐾 Pets OK</button>
+    </div>
+  </div>
+  <button class="btn btn-secondary" onclick="App.clearFilters()" style="width:100%;margin-top:12px;">Clear All</button>
+</div>

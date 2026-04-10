@@ -1,0 +1,26 @@
+{# Navbar Component #}
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a class="nav-logo" href="#/" onclick="App.navigate('/')">
+      <div class="logo-icon">🚗</div>
+      <span>RideShare</span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a class="nav-link" href="#/" onclick="App.navigate('/')">Home</a>
+      <a class="nav-link" href="#/search" onclick="App.navigate('/search')">Find a Ride</a>
+      <a class="nav-link" href="#/publish" onclick="App.navigate('/publish')">Offer a Ride</a>
+      {% if user %}
+        <a class="nav-link" href="#/dashboard" onclick="App.navigate('/dashboard')">My Rides</a>
+        <div class="nav-user">
+          <div class="nav-avatar" onclick="App.navigate('/profile/{{ user.id }}')">{{ user.name | initials }}</div>
+          <button class="nav-link" onclick="App.handleLogout()">Logout</button>
+        </div>
+      {% else %}
+        <button class="nav-cta" onclick="App.showAuthModal()">Log In</button>
+      {% endif %}
+    </div>
+    <div class="hamburger" onclick="App.toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>

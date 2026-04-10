@@ -1,0 +1,43 @@
+{# Ride Card Component #}
+{# Variables: ride, driver #}
+<div class="ride-card" onclick="App.navigate('/ride/{{ ride.id }}')">
+  <div class="ride-card-header">
+    <div class="ride-driver">
+      <div class="ride-driver-avatar">{{ driver.name | initials }}</div>
+      <div class="ride-driver-info">
+        <h4>{{ driver.name }}</h4>
+        <div class="driver-rating">
+          <span class="stars">{{ driver.rating | stars | safe }}</span>
+          <span>{{ driver.rating }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="ride-price">
+      <div class="amount">{{ ride.pricePerSeat | currency }}</div>
+      <div class="per-seat">per seat</div>
+    </div>
+  </div>
+  <div class="ride-route">
+    <div class="route-line">
+      <div class="route-dot"></div>
+      <div class="route-connector"></div>
+      <div class="route-dot end"></div>
+    </div>
+    <div class="route-details">
+      <div class="route-point">
+        <span class="route-city">{{ ride.from }}</span>
+        <span class="route-time">{{ ride.departureTime | formatTime }}</span>
+      </div>
+      <div class="route-point">
+        <span class="route-city">{{ ride.to }}</span>
+        <span class="route-time">{{ ride.arrivalTime | formatTime }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="ride-meta">
+    <span class="ride-tag seats">🪑 {{ ride.availableSeats }} seat{{ "s" if ride.availableSeats > 1 else "" }} left</span>
+    <span class="ride-tag date">📅 {{ ride.date | relativeDate }}</span>
+    <span class="ride-tag">⏱ {{ ride.duration }}</span>
+    <span class="ride-tag">🚗 {{ ride.vehicle }}</span>
+  </div>
+</div>

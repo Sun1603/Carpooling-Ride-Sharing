@@ -1,0 +1,70 @@
+{# Profile Page #}
+{# Variables: user, reviews, rides (active rides as {ride, driver} objects) #}
+<div class="page">
+  <div class="container">
+    <div class="profile-header-card">
+      <div class="profile-avatar">{{ user.name | initials }}</div>
+      <div class="profile-info">
+        <h2>{{ user.name }}</h2>
+        <p class="member-since">Member since {{ user.memberSince | formatDate }}</p>
+        <div class="profile-badges">
+          {% if user.verified %}
+            <span class="badge verified">✓ Verified</span>
+          {% endif %}
+          {% if user.totalRides > 100 %}
+            <span class="badge experienced">⭐ Experienced</span>
+          {% endif %}
+        </div>
+        <div style="display:flex;gap:24px;margin-top:16px;">
+          <div class="driver-stat"><div class="value">{{ user.rating }}</div><div class="label">Rating</div></div>
+          <div class="driver-stat"><div class="value">{{ user.totalRides }}</div><div class="label">Rides</div></div>
+          <div class="driver-stat"><div class="value">{{ user.totalReviews }}</div><div class="label">Reviews</div></div>
+        </div>
+      </div>
+    </div>
+
+    {% if user.vehicle %}
+      <div class="detail-card" style="margin-bottom:24px;">
+        <h3>🚗 Vehicle</h3>
+        <p style="font-size:0.95rem;">{{ user.vehicle.make }} {{ user.vehicle.model }} · {{ user.vehicle.color }} · {{ user.vehicle.year }}</p>
+        <p style="font-size:0.85rem;color:var(--text-muted);">{{ user.vehicle.plate }}</p>
+      </div>
+    {% endif %}
+
+    {% if rides.length > 0 %}
+      <div style="margin-bottom:24px;">
+        <h3 style="margin-bottom:16px;">🛣 Active Rides</h3>
+        <div class="rides-grid">
+          {% for item in rides %}
+            {% set ride = item.ride %}
+            {% set driver = item.driver %}
+            {% include "components/ride-card.njk" %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if reviews.length > 0 %}
+      <div>
+        <h3 style="margin-bottom:16px;">⭐ Reviews ({{ reviews.length }})</h3>
+        <div class="reviews-list">
+          {% for rv in reviews %}
+            <div class="review-item">
+              <div class="review-header">
+                <div class="review-author">
+                  <div class="review-author-avatar">{{ rv.reviewerName | initials }}</div>
+                  <div>
+                    <strong>{{ rv.reviewerName }}</strong>
+                    <div style="font-size:0.78rem;color:var(--text-muted);">{{ rv.tripFrom }} → {{ rv.tripTo }} · {{ rv.date | formatDateShort }}</div>
+                  </div>
+                </div>
+                <span class="stars" style="color:var(--warning);">{{ rv.rating | stars | safe }}</span>
+              </div>
+              <p class="review-text">{{ rv.text }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
