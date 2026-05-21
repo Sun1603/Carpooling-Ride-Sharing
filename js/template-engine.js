@@ -1,20 +1,12 @@
-/**
- * TemplateEngine — Nunjucks-based template rendering for RideShare
- * Initializes Nunjucks with WebLoader, registers custom filters,
- * and provides a simple render() API for components and pages.
- */
 const TemplateEngine = {
   env: null,
   cache: {},
 
   init() {
-    // Configure Nunjucks with WebLoader for fetching .njk files
     this.env = new nunjucks.Environment(
       new nunjucks.WebLoader('/templates', { async: false, useCache: true }),
       { autoescape: true, trimBlocks: true, lstripBlocks: true }
     );
-
-    // Register custom filters
     this.env.addFilter('currency', (amount) => {
       return '₹' + Number(amount).toLocaleString('en-IN');
     });
@@ -53,13 +45,6 @@ const TemplateEngine = {
       return new Date().getFullYear() - new Date(dateStr).getFullYear();
     });
   },
-
-  /**
-   * Render a Nunjucks template with the given context.
-   * @param {string} templatePath — path relative to /templates/, e.g. 'components/navbar.njk'
-   * @param {Object} ctx — template context variables
-   * @returns {string} rendered HTML
-   */
   render(templatePath, ctx = {}) {
     try {
       return this.env.render(templatePath, ctx);

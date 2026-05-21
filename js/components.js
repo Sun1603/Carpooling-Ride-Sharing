@@ -1,7 +1,3 @@
-/**
- * Components — Thin wrappers around Nunjucks templates.
- * Each method prepares context data and delegates rendering to TemplateEngine.
- */
 const Components = {
 
   rideCard(ride) {

@@ -1,4 +1,3 @@
-
 const Utils = {
   formatCurrency(amount) {
     return '₹' + amount.toLocaleString('en-IN');
