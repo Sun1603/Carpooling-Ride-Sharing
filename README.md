@@ -1,13 +1,16 @@
-# RideShare — Premium Carpooling & Cost-Splitting App
+# CarPooling — Premium Carpooling & Cost-Splitting App
 
-RideShare is a modern, frontend-only Single Page Application (SPA) designed to replicate the core mechanics of platforms like BlaBlaCar. It is tailored for city-to-city travel in India (e.g., Delhi, Mumbai, Bangalore, Pune), featuring a seamless search interface, dynamic cost-splitting algorithms, custom preferences, and interactive passenger dashboards.
+CarPooling is a modern, frontend-only Single Page Application (SPA) designed to replicate the core mechanics of platforms like BlaBlaCar. It is tailored for city-to-city travel in India (e.g., Delhi, Mumbai, Bangalore, Pune), featuring a seamless search interface, dynamic cost-splitting algorithms, custom preferences, and interactive passenger dashboards.
 
 The application uses **Nunjucks templating** on the client-side to render components dynamically and features a custom-built, modern glassmorphic dark-theme design.
 
 ---
 
 ## 🚀 Live Demo & Hosting
-The application is fully configured for deployment on platforms like Vercel and can be run locally with zero configuration.
+The application is deployed on Vercel and can be accessed live at:
+👉 **[https://carpooling-ride-sharing.vercel.app/](https://carpooling-ride-sharing.vercel.app/)**
+
+You can also run it locally with zero configuration.
 
 ---
 
@@ -51,6 +54,7 @@ The application is fully configured for deployment on platforms like Vercel and 
 *   **State & Persistence**: Web Storage API (`localStorage`)
 *   **Development Tools**: Node.js, `live-server`
 *   **Deployment Configuration**: Vercel Serverless routing/headers (`vercel.json`)
+*   **Hosting**: Vercel Integration
 
 ---
 
@@ -83,8 +87,8 @@ Make sure you have [Node.js](https://nodejs.org/) installed.
 ### Installation
 1. Clone the repository:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/Carpooling.git
-   cd Carpooling
+    git clone https://github.com/Sun1603/Carpooling-Ride-Sharing.git
+    cd Carpooling-Ride-Sharing
    ```
 2. Install dependencies:
    ```bash
